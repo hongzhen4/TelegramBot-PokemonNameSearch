@@ -19,9 +19,13 @@ names = list(pokemon_dict.keys())
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Send a Pokémon name in English!")
 
+async def debug(update, context):
+    print(update.effective_chat.id)
+
 # --- MESSAGE HANDLER ---
 async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text.lower()
+    print(update.message)
 
     # exact match
     if text in pokemon_dict:
