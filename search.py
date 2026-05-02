@@ -42,6 +42,10 @@ async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text("Pokémon not found 😢")
 
+async def handler(update, context):
+    print("CHAT ID:", update.effective_chat.id)
+    print("THREAD ID:", getattr(update.message, "message_thread_id", None))
+
 # --- APP ---
 app = ApplicationBuilder().token(TOKEN).build()
 app.add_handler(CommandHandler("start", start))
